@@ -16,6 +16,7 @@ connectCloudinary()
 // middleware
 app.use(cors({
   origin: [
+    "https://ecommerce-1-b0mo.onrender.com",
     "https://fronted-1gmi.onrender.com",
     "https://admin-6ndm.onrender.com",
     "http://localhost:5173",
