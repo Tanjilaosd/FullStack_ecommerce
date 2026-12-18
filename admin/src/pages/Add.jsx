@@ -70,10 +70,10 @@ if(response.data.success){
   toast.success(response.data.message)
   setName("")
   setDescription("")
-  setImage1(false)
-  setImage2(false)
-  setImage3(false)
-  setImage4(false)
+  setImage1(null)
+  setImage2(null)
+  setImage3(null)
+  setImage4(null)
 }else{
   toast.error(response.data.message)
 }

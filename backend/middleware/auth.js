@@ -1,20 +1,26 @@
 import jwt from "jsonwebtoken";
 
+const authUser = async (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  const token = authHeader?.startsWith("Bearer ")
+    ? authHeader.split(" ")[1]
+    : req.headers.token;
 
-const authUser = async (req,res,next) => {
-    const {token} = req.headers;
-    if(!token){
-        return res.json({success:false,message:"Not Authorized Login again"})
+  if (!token) {
+    return res.status(401).json({ success: false, message: "Not Authorized Login again" });
+  }
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+    const userId = decoded.userId || decoded.id;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: "Not Authorized Login again" });
     }
-    try {
-        const token_decode  = jwt.verify(token,process.env.JWT_SECRET_KEY)
-        req.body.userId = token_decode.userId
-        next()
-    } catch (error) {
-        console.log(error)
-        res.json({success:false,message:error.message})
-        
-    }
-}
+    req.body.userId = userId;
+    next();
+  } catch (error) {
+    console.log(error);
+    res.status(401).json({ success: false, message: error.message });
+  }
+};
 
-export default authUser
+export default authUser;

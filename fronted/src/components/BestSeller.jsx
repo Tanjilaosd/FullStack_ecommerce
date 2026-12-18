@@ -11,7 +11,7 @@ const BestSeller = () => {
 
   useEffect(() => {
     if (products && products.length > 0) {
-      const bestProducts = products.filter(item => item.bestseller)
+      const bestProducts = products.filter(item => item.bestSeller)
       setBestSeller(bestProducts.slice(0, 5))
     }
   }, [products])

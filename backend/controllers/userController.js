@@ -6,7 +6,7 @@ import validator from "validator";
    import userModel from "../models/userModel.js";
    const createToken = (id) => {
   return jwt.sign(
-    { id },
+    { userId: id },
     process.env.JWT_SECRET_KEY,
     { expiresIn: "24h" }
   );
@@ -16,9 +16,15 @@ const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-
-    
-
+    if (!name || !email || !password) {
+      return res.status(400).json({ success: false, message: "All fields are required" });
+    }
+    if (!validator.isEmail(email)) {
+      return res.status(400).json({ success: false, message: "Please enter a valid email" });
+    }
+    if (password.length < 8) {
+      return res.status(400).json({ success: false, message: "Password must be at least 8 characters" });
+    }
 
     const exist = await userModel.findOne({ email });
     if (exist) {
@@ -61,8 +67,9 @@ const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // field check
-  
+    if (!email || !password) {
+      return res.status(400).json({ success: false, message: "Email and password are required" });
+    }
 
     // user find
     const user = await userModel.findOne({ email });
@@ -112,8 +119,8 @@ const adminLogin = async (req, res) => {
     if (email === adminEmail && password === adminPassword) {
       const token = jwt.sign(
         { email, role: "admin" },
-        process.env.JWT_SECRET_KEY
-       
+        process.env.JWT_SECRET_KEY,
+        { expiresIn: "7d" }
       );
 
       return res.status(200).json({

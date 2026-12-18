@@ -10,48 +10,36 @@ import cartRouter from './routes/cartRoute.js'
 // App config
 
 const app = express()
-const port = process.env.PORT
+const port = process.env.PORT || 4000
 connectCloudinary()
- 
 
 // middleware
 app.use(cors({
   origin: [
     "https://fronted-1gmi.onrender.com",
-    "https://admin-6ndm.onrender.com"   // 👈 THIS ONE
+    "https://admin-6ndm.onrender.com",
+    "http://localhost:5173",
+    "http://localhost:5174"
   ],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
+  allowedHeaders: ["Content-Type", "Authorization", "token"],
   credentials: false
 }));
-
-
-// api endpoints
-
-app.use('/api/user',userRouter)
-app.use('/api/product',productRouter)
-app.use('/api/cart',cartRouter)
-
-
-
-
-
-
-
-
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// api endpoints
 
+app.use('/api/user', userRouter)
+app.use('/api/product', productRouter)
+app.use('/api/cart', cartRouter)
 
-
-
-app.get('/',(req,res)=>{
+app.get('/', (req, res) => {
     res.send("API WORKING")
 })
 
-app.listen(port,()=>{
+app.listen(port, () => {
     console.log(`server started ${port}`)
     connectDb()
 })

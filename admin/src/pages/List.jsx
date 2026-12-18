@@ -74,8 +74,8 @@ const removeProduct = async (id) => {
 
         {/* -----------------Product list--------------------------- */}
         {list.map((item, index) => (
-  <div className='grid grid-cols-[1fr_3fr_1fr]  grid-cols-[1fr_3fr_1fr_1fr_1fr] text-center border gap-2 text-sm' key={index}>
-  <img className='w-12' src={item.image?.[0] || "placeholder"} alt={item.name} />
+  <div className='grid grid-cols-[1fr_3fr_1fr_1fr_1fr] text-center border gap-2 text-sm items-center' key={index}>
+  <img className='w-12 justify-self-center' src={item.image?.[0] || placeholder} alt={item.name} />
 
     <p>{item.name}</p>
     <p>{item.category}</p>

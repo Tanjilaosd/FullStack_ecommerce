@@ -34,24 +34,17 @@ const toggleSubCategory = (e) => {
   }
 }
 
-const sortProduct = () => {
-  let fpCopy = filterProducts.slice()
+const sortProduct = (list) => {
+  const fpCopy = list.slice()
   switch(sortType){
     case 'low-high':
-      setFilterProducts(fpCopy.sort((a,b)=> (a.price - b.price)));
-      break;
-      case 'high-low':
-        setFilterProducts(fpCopy.sort((a,b)=> (b.price - a.price)))
-        break;
-        default:
-          applyFilter();
-          break;
+      return fpCopy.sort((a,b)=> (a.price - b.price));
+    case 'high-low':
+      return fpCopy.sort((a,b)=> (b.price - a.price));
+    default:
+      return fpCopy;
   }
 }
-useEffect(()=>{
-  sortProduct()
-},[sortType])
-
 
  const applyFilter = () => {
   let productCopy = products.slice()
@@ -68,12 +61,12 @@ useEffect(()=>{
     productCopy = productCopy.filter(item => subCategory.includes(item.subCategory))
   }
 
-  setFilterProducts(productCopy)
+  setFilterProducts(sortProduct(productCopy))
 }
 
 useEffect(() => {
   applyFilter()
-}, [ category, subCategory,search,showSearch,products])
+}, [ category, subCategory,search,showSearch,products,sortType])
 
   
 
@@ -127,7 +120,7 @@ useEffect(() => {
             <input type="checkbox" className='w-3' value={'Bottomwear'}  onChange={toggleSubCategory}/> Bottomwear
           </p>
           <p className='flex gap-2'>
-            <input type="checkbox" className='w-3' value={'winter'}  onChange={toggleSubCategory} /> winterwear
+            <input type="checkbox" className='w-3' value={'Winterwear'}  onChange={toggleSubCategory} /> winterwear
           </p>
         </div>
 
@@ -141,7 +134,7 @@ useEffect(() => {
          <Title text1={"ALL"} text2={"COLLECTION"}/>
          {/* product sort */}
          <select onChange={(e)=> setSortType(e.target.value)} className='border-2 border-gray-300 text-sm px-2' id="">
-          <option value="relavent">Sort by : Relavent</option>
+          <option value="relevant">Sort by : Relevant</option>
           <option value="low-high">Sort by : low-high</option>
           <option value="high-low">Sort by : high-low</option>
 
